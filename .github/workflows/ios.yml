@@ -1,0 +1,21 @@
+name: Build iOS
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx cap add ios
+      - run: npx cap sync ios
+      - name: Build unsigned (simulator check)
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+      # For App Store archive/upload, add Apple signing secrets:
+      # APPLE_CERTIFICATE_BASE64, APPLE_CERTIFICATE_PASSWORD,
+      # APPLE_PROVISIONING_PROFILE_BASE64, APP_STORE_CONNECT_API_KEY etc.
+      # Then use fastlane or xcodebuild archive + altool/notarytool upload.
