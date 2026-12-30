@@ -263,6 +263,9 @@
       body[data-theme="midautumn"]{--bg:#1e2a5a;--surface:#2a3a7a;--surface-2:#35499c;--ink:#fffbe6;--muted:#c7d2fe;--line:#4f6fd8;--accent:#fbbf24;--accent-ink:#451a03;--accent-soft:#3a2f0a;background:linear-gradient(165deg,#1e2a5a,#3b2f6b 60%,#7c2d12)}
       body[data-theme="dragonboat"]{--bg:#064e3b;--surface:#065f46;--surface-2:#047857;--ink:#ecfdf5;--muted:#a7f3d0;--line:#10b981;--accent:#f59e0b;--accent-ink:#451a03;--accent-soft:#3a2f0a;background:linear-gradient(165deg,#064e3b,#0f766e 60%,#155e75)}
       body[data-theme="easter"]{--bg:#fdf2f8;--surface:#fffafd;--surface-2:#fbcfe8;--ink:#5c2140;--muted:#9c5a7d;--line:#f9a8d4;--accent:#db2777;--accent-soft:#fce7f3;background:linear-gradient(165deg,#fdf2f8,#e0f2fe 60%,#fef9c3)}
+
+      body[data-theme="fathersday"]{--bg:#1e3a5f;--surface:#274b73;--surface-2:#315e8f;--ink:#eff6ff;--muted:#bfdbfe;--line:#3b82f6;--accent:#fbbf24;--accent-ink:#451a03;--accent-soft:#3a2f0a;background:linear-gradient(165deg,#1e3a5f,#2563eb 60%,#0ea5e9)}
+      body[data-theme="mothersday"]{--bg:#fdf2f8;--surface:#fffafd;--surface-2:#fbcfe8;--ink:#6b2140;--muted:#a05a7d;--line:#f472b6;--accent:#db2777;--accent-soft:#fce7f3;background:linear-gradient(165deg,#fdf2f8,#fbcfe8 60%,#fef3c7)}
       .theme-picker{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
       .theme-picker .tp-label{font-weight:700;font-size:.95rem}
       .theme-btn{appearance:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:.92rem;font-weight:600}
@@ -297,6 +300,8 @@
         <button type="button" class="theme-btn" data-theme-btn="midautumn">🥮 中秋節</button>
         <button type="button" class="theme-btn" data-theme-btn="dragonboat">🐉 端午節</button>
         <button type="button" class="theme-btn" data-theme-btn="easter">🐰 復活節</button>
+        <button type="button" class="theme-btn" data-theme-btn="fathersday">👔 父親節</button>
+        <button type="button" class="theme-btn" data-theme-btn="mothersday">💐 母親節</button>
       </div>
       <div role="group" aria-label="揀去邊">
         <div class="presets">
@@ -2438,7 +2443,7 @@
     </script>
 
     <script>
-      (function(){var k='timemasterhk-theme';var deco={christmas:['🎄','🎅','🦌','⛄','🎁','🔔','⭐','❄️'],newyear:['🧧','🏮','🐲','🧨','🍊','🎆','💰','🐴'],halloween:['🎃','👻','🦇','🕷️','💀','🍬','🌙','🕸️'],candy:['🍬','🍭','🧁','🍩'],rainbow:['🌈','☁️','⭐','🦄'],ocean:['🌊','🐠','🐚','🦀'],sakura:['🌸','🌸','🦋','🍡'],galaxy:['⭐','🌙','🚀','🪐'],midautumn:['🥮','🌕','🐰','🏮','⭐','🍵'],dragonboat:['🐉','🚣','🍙','🌊','🥁','🎋'],easter:['🐰','🥚','🌷','🐣','🦋','🌼']};function apply(t){var d=document.getElementById('themeDeco');if(d){var arr=deco[t]||[];d.innerHTML=arr.map(function(e,i){return '<span style="left:'+(4+i*12)+'%;top:'+(3+(i%3)*8)+'%'+'">'+e+'</span><span style="right:'+(3+i*11)+'%;bottom:'+(4+(i%2)*7)+'%'+'">'+e+'</span>'}).join('')}if(t&&t!=='default')document.body.dataset.theme=t;else delete document.body.dataset.theme;document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===(t||'default')))});}var saved=null;try{saved=localStorage.getItem(k)}catch(e){}apply(saved||'default');document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.themeBtn;apply(t);try{localStorage.setItem(k,t)}catch(e){}})});})();
+      (function(){var k='timemasterhk-theme';var deco={christmas:['🎄','🎅','🦌','⛄','🎁','🔔','⭐','❄️'],newyear:['🧧','🏮','🐲','🧨','🍊','🎆','💰','🐴'],halloween:['🎃','👻','🦇','🕷️','💀','🍬','🌙','🕸️'],candy:['🍬','🍭','🧁','🍩'],rainbow:['🌈','☁️','⭐','🦄'],ocean:['🌊','🐠','🐚','🦀'],sakura:['🌸','🌸','🦋','🍡'],galaxy:['⭐','🌙','🚀','🪐'],midautumn:['🥮','🌕','🐰','🏮','⭐','🍵'],dragonboat:['🐉','🚣','🍙','🌊','🥁','🎋'],easter:['🐰','🥚','🌷','🐣','🦋','🌼'],fathersday:['👔','👨','🏆','☕','🎩','💙'],mothersday:['💐','🌹','👩','💗','🌸','🎀']};function apply(t){var d=document.getElementById('themeDeco');if(d){var arr=deco[t]||[];d.innerHTML=arr.map(function(e,i){return '<span style="left:'+(4+i*12)+'%;top:'+(3+(i%3)*8)+'%'+'">'+e+'</span><span style="right:'+(3+i*11)+'%;bottom:'+(4+(i%2)*7)+'%'+'">'+e+'</span>'}).join('')}if(t&&t!=='default')document.body.dataset.theme=t;else delete document.body.dataset.theme;document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===(t||'default')))});}var saved=null;try{saved=localStorage.getItem(k)}catch(e){}apply(saved||'default');document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.themeBtn;apply(t);try{localStorage.setItem(k,t)}catch(e){}})});})();
     </script>
   </body>
 </html>
