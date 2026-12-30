@@ -325,6 +325,11 @@
           <button type="button" class="pay-btn" id="unlockCustomBg">HK$18 解鎖自訂背景</button>
         </div>
       </div>
+      <div class="custom-bg" id="bundleBox" style="border-style:solid">
+        <strong>⭐ 套裝優惠</strong>
+        <div class="lock-note">自訂背景（HK$18）＋免廣告（HK$28）一齊買，套裝價 <strong>HK$28</strong>，包自訂背景同免廣告，一次付費永久使用。</div>
+        <div class="row"><button type="button" class="pay-btn" id="bundleBtn">HK$28 解鎖套裝</button></div>
+      </div>
       <div role="group" aria-label="揀去邊">
         <div class="presets">
           <button type="button" class="preset" data-preset="school" aria-pressed="true">返學校<small>上堂唔遲到</small></button>
@@ -2476,6 +2481,8 @@
       btn.addEventListener('click',function(){alert('付費解鎖即將推出：上架 App Store 後會透過 Apple 內購 HK$18 一次付費解鎖，唔會喺呢度收錢。');});})();
 
       (function(){var free=false;try{free=localStorage.getItem('timemasterhk-ad-free')==='1'}catch(e){}var b=document.getElementById('adBanner'),btn=document.getElementById('removeAdsBtn');if(free&&b)b.hidden=true;if(btn)btn.addEventListener('click',function(){alert('免廣告即將推出：上架 App Store 後會透過 Apple 內購 HK$28 一次付費解鎖，永久免廣告，唔會喺呢度收錢。');});})();
+
+      (function(){var b=document.getElementById('bundleBtn');if(b)b.addEventListener('click',function(){alert('套裝即將推出：上架 App Store 後會透過 Apple 內購 HK$28 一次付費，同時解鎖自訂背景同免廣告，唔會喺呢度收錢。');});})();
     </script>
   </body>
 </html>
