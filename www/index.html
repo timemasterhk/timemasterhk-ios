@@ -279,6 +279,15 @@
       .theme-picker .tp-label{font-weight:700;font-size:.95rem}
       .theme-btn{appearance:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:.92rem;font-weight:600}
       .theme-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+      /* ux-improvements */
+      button{min-height:48px}
+      .theme-btn,.pay-btn{min-height:48px;padding:10px 16px}
+      input,select{min-height:52px;font-size:1.05rem}
+      :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      nav{position:sticky;top:0;z-index:5;background:var(--surface);padding:8px;border-radius:14px;border:1px solid var(--line)}
+      .card{scroll-margin-top:76px}
+      @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
     </style>
   </head>
   <body>
@@ -2494,6 +2503,8 @@
       (function(){var b=document.getElementById('bundleBtn');if(b)b.addEventListener('click',function(){alert('套裝即將推出：上架 App Store 後會透過 Apple 內購 HK$28 一次付費，同時解鎖自訂背景同免廣告，唔會喺呢度收錢。');});})();
 
       (function(){var h=document.getElementById('homePage'),st=document.getElementById('settingsPage'),nh=document.getElementById('navHome'),ns=document.getElementById('navSettings');function show(settings){h.hidden=settings;st.hidden=!settings;nh.setAttribute('aria-pressed',String(!settings));ns.setAttribute('aria-pressed',String(settings));window.scrollTo(0,0)}nh.addEventListener('click',function(){show(false)});ns.addEventListener('click',function(){show(true)});})();
+
+      (function(){try{var k='timemasterhk-inputs';var ids=['dateInput','startTime'];ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var saved=JSON.parse(localStorage.getItem(k)||'{}');if(saved[id]&&id!=='dateInput')el.value=saved[id];el.addEventListener('change',function(){var o=JSON.parse(localStorage.getItem(k)||'{}');o[id]=el.value;localStorage.setItem(k,JSON.stringify(o))})})}catch(e){}})();
     </script>
   </body>
 </html>
