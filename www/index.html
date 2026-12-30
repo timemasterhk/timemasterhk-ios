@@ -1364,7 +1364,19 @@
         el.textContent = msg;
         el.className = "kmb-status" + (isError ? " error" : "");
       }
-      function jsonFetch(url, timeoutMs) { return fetchJson(url, timeoutMs).catch(function(e){ if(url.indexOf("data.etagmb.gov.hk")>-1){ if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){return window.Capacitor.Plugins.CapacitorHttp.get({url:url}).then(function(r){return typeof r.data==="string"?JSON.parse(r.data):r.data});} return fetchJson("https://api.allorigins.win/raw?url="+encodeURIComponent(url), timeoutMs); } throw e; }); }
+      function jsonFetch(url, timeoutMs) {
+        if (url.indexOf("data.etagmb.gov.hk") === -1) return fetchJson(url, timeoutMs);
+        var bust = url + (url.indexOf("?") > -1 ? "&" : "?") + "_=" + Date.now();
+        function plain(u) { return fetch(u, { method: "GET" }).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }); }
+        return plain(bust).catch(function(){
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) {
+            return window.Capacitor.Plugins.CapacitorHttp.get({ url: url }).then(function(r){ return typeof r.data === "string" ? JSON.parse(r.data) : r.data; });
+          }
+          return plain("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
+        }).catch(function(){
+          return plain("https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url));
+        });
+      }
 
       /* ---------- 車費 ----------
          巴士／小巴：運輸署路線及收費資料（經 hkbus.app 每日整理，瀏覽器直接讀取），
