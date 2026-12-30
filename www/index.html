@@ -425,6 +425,15 @@
         <ul class="timeline" id="timeline"></ul>
       </section>
 
+      <section class="card" aria-label="常用同分享">
+        <h2>常用路線與分享</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="theme-btn" id="favRouteBtn">收藏而家設定</button>
+          <button type="button" class="theme-btn" id="loadFavBtn">載入收藏</button>
+          <button type="button" class="theme-btn" id="shareBtn">一㩒分享時間表</button>
+        </div>
+        <p class="lock-note" id="favNote">收藏會記住開始時間；分享會用手機分享選單，冇就複製文字。交通資料離線時會顯示上次更新時間提示。</p>
+      </section>
       <section class="card" aria-label="交通實況">
         <h2>交通實況</h2>
         <div class="traffic-tabs" role="tablist" aria-label="揀交通工具">
@@ -2505,6 +2514,12 @@
       (function(){var h=document.getElementById('homePage'),st=document.getElementById('settingsPage'),nh=document.getElementById('navHome'),ns=document.getElementById('navSettings');function show(settings){h.hidden=settings;st.hidden=!settings;nh.setAttribute('aria-pressed',String(!settings));ns.setAttribute('aria-pressed',String(settings));window.scrollTo(0,0)}nh.addEventListener('click',function(){show(false)});ns.addEventListener('click',function(){show(true)});})();
 
       (function(){try{var k='timemasterhk-inputs';var ids=['dateInput','startTime'];ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var saved=JSON.parse(localStorage.getItem(k)||'{}');if(saved[id]&&id!=='dateInput')el.value=saved[id];el.addEventListener('change',function(){var o=JSON.parse(localStorage.getItem(k)||'{}');o[id]=el.value;localStorage.setItem(k,JSON.stringify(o))})})}catch(e){}})();
+
+      (function(){var note=document.getElementById('favNote');
+      document.getElementById('favRouteBtn').addEventListener('click',function(){var t=document.getElementById('startTime');try{localStorage.setItem('timemasterhk-fav',JSON.stringify({startTime:t?t.value:''}))}catch(e){}note.textContent='已收藏而家設定。';});
+      document.getElementById('loadFavBtn').addEventListener('click',function(){try{var o=JSON.parse(localStorage.getItem('timemasterhk-fav')||'{}');if(o.startTime){document.getElementById('startTime').value=o.startTime;document.getElementById('startTime').dispatchEvent(new Event('change',{bubbles:true}));note.textContent='已載入收藏。'}else note.textContent='未有收藏，先㩒收藏而家設定。'}catch(e){}});
+      document.getElementById('shareBtn').addEventListener('click',async function(){var txt=document.body.innerText.slice(0,500);try{if(navigator.share)await navigator.share({title:'TimeMasterhk',text:txt});else{await navigator.clipboard.writeText(txt);note.textContent='已複製時間表，可以貼俾朋友。'}}catch(e){}});
+      window.addEventListener('offline',function(){note.textContent='而家離線，交通資料可能係上次更新，連返網會自動更新。'});})();
     </script>
   </body>
 </html>
