@@ -288,6 +288,13 @@
       nav{position:sticky;top:0;z-index:5;background:var(--surface);padding:8px;border-radius:14px;border:1px solid var(--line)}
       .card{scroll-margin-top:76px}
       @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+      /* ios-glass-buttons */
+      button,.theme-btn,.preset,.action-btn,.traffic-tab,.dir-btn{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);background:color-mix(in srgb,var(--surface) 62%,transparent);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);box-shadow:0 6px 20px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.45);border-radius:999px}
+      .preset{border-radius:20px}
+      button:active{transform:scale(.98)}
+      .pay-btn,.action-btn:not(.secondary){background:color-mix(in srgb,var(--accent) 82%,transparent);color:var(--accent-ink)}
+      nav{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);background:color-mix(in srgb,var(--surface) 58%,transparent)}
     </style>
   </head>
   <body>
