@@ -14,6 +14,7 @@ const config: CapacitorConfig = {
       backgroundColor: '#e9f0f3',
       showSpinner: false
     },
+    CapacitorHttp: { enabled: true },
     StatusBar: {
       style: 'DEFAULT'
     }
